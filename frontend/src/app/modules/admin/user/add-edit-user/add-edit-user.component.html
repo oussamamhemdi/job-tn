@@ -1,0 +1,83 @@
+<div mat-dialog-title>
+  <!-- Title -->
+  <div class="text-2xl font-extrabold tracking-tight">User Form</div>
+</div>
+
+<form class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
+           [formGroup]="userForm" >
+    <div mat-dialog-content>
+
+       <div class="row">
+        <div class="mb-4">
+          <label class="block text-gray-700 font-bold mb-2" for="name">
+            Name
+          </label>
+          <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="name" type="text" placeholder="user name">
+        </div>
+
+
+        </div>
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2" for="email">
+              Email
+            </label>
+            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="email" type="email" placeholder="user mail">
+        </div>
+        <!-- Password field -->
+                <mat-form-field class="w-full">
+                    <mat-label>Password</mat-label>
+                    <input
+                        id="password"
+                        matInput
+                        type="password"
+                        [formControlName]="'password'"
+                        #passwordField>
+                    <button
+                        mat-icon-button
+                        type="button"
+                        (click)="passwordField.type === 'password' ? passwordField.type = 'text' : passwordField.type = 'password'"
+                        matSuffix>
+                        <mat-icon
+                            class="icon-size-5"
+                            *ngIf="passwordField.type === 'password'"
+                            [svgIcon]="'heroicons_solid:eye'"></mat-icon>
+                        <mat-icon
+                            class="icon-size-5"
+                            *ngIf="passwordField.type === 'text'"
+                            [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
+                    </button>
+                    <mat-error>
+                        Password is required
+                    </mat-error>
+                </mat-form-field>
+
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2" for="assignedto">
+                role
+              </label>
+              <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="role" type="text" placeholder="user role">
+
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2" for="assignedto">
+                Company
+              </label>
+            <div >
+              <select id="menu" name="menu" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="company" type="text" >
+                <option></option>
+                <option>ATB</option>
+                <option>Zaytouna Bank</option>
+
+              </select>
+
+            </div>
+        </div>
+        </div>
+
+
+</form>
+    <div mat-dialog-action class="flex justify-between">
+       <button mat-raised-button (click)="onCloseClick()">Cancel</button>
+       <button mat-raised-button color="primary" (click)="onSubmit()">Save</button>
+    </div>

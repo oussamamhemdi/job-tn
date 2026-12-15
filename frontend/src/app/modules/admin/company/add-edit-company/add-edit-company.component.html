@@ -1,0 +1,57 @@
+<div mat-dialog-title>
+    <!-- Title -->
+    <div class="text-2xl font-extrabold tracking-tight">Company Form</div>
+  </div>
+
+  <form class="company-form-container bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
+             [formGroup]="companyForm" >
+      <div mat-dialog-content>
+
+         <div class="row">
+          <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2" for="name">
+              Name
+            </label>
+            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="name" type="text" placeholder="Company name">
+          </div>
+          <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2" for="phone">
+              Phone
+            </label>
+            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="phone" type="text" placeholder="Company phone">
+          </div>
+
+          </div>
+          <div class="mb-4">
+              <label class="block text-gray-700 font-bold mb-2" for="email">
+                Email
+              </label>
+              <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="email" type="email" placeholder="Company mail">
+          </div>
+          <div class="mb-4">
+              <label class="block text-gray-700 font-bold mb-2" for="address">
+                Address
+              </label>
+              <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="address" type="text" placeholder="Company address">
+          </div>
+           <div class="mb-4">
+    <label class="block text-gray-700 font-bold mb-2" for="managedBy">
+      Managed By
+    </label>
+    <input
+      class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+      formControlName="managedBy"
+      type="number"
+      placeholder="Managed By"
+    >
+  </div>
+
+      
+
+
+ </div>
+  </form>
+      <div mat-dialog-action class="flex justify-between">
+         <button mat-raised-button (click)="onCloseClick()">Cancel</button>
+         <button mat-raised-button color="primary" (click)="onSubmit()">Save</button>
+      </div>

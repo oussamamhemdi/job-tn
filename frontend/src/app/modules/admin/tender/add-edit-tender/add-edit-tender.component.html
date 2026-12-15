@@ -1,0 +1,99 @@
+<div class="container">
+<div mat-dialog-title>
+  <!-- Title -->
+  <div class="text-2xl font-extrabold tracking-tight">Call Offres Form</div>
+</div>
+<form class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"[formGroup]="tenderForm"  >
+    <div mat-dialog-content>
+
+       <div class="row">
+        <div class="mb-4">
+  <label class="block text-gray-700 font-bold mb-2" for="acheteur_public">
+    acheteur public
+    <span class="text-red-500">*</span>
+  </label>
+  <div class="relative">
+    <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+      formControlName="acheteur_public" type="text" placeholder="acheteur_public" (input)="clearErrorMessage()" >
+    <div *ngIf="tenderForm.get('acheteur_public').invalid && tenderForm.get('acheteur_public').touched"
+      class="text-red-500 mt-2">
+      Acheteur Public is required.
+    </div>
+  </div>
+</div>
+
+
+
+        </div>
+   <div class="mb-4">
+  
+ <mat-form-field>
+  <mat-label class="block text-gray-700 font-bold mb-2">date publication <span class="text-red-500">*</span></mat-label>
+  <input matInput [matDatepicker]="picker" formControlName="date_pub" >
+  <mat-hint>MM/DD/YYYY</mat-hint>
+  <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker></mat-datepicker>
+</mat-form-field>
+<div *ngIf="tenderForm.get('date_pub').invalid && (tenderForm.get('date_pub').touched || tenderForm.get('date_pub').dirty)" class="text-red-500 mt-2">
+  Invalid date.
+</div>
+</div>
+        <div class="mb-4">
+  <label class="block text-gray-700 font-bold mb-2" for="type">
+    type <span class="text-red-500">*</span>
+  </label>
+  <div>
+    <select id="menu" name="menu" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            formControlName="type" required>
+      <option></option>
+      <option>National</option>
+      <option>International</option>
+    </select>
+  </div>
+  <div class="error-container" *ngIf="tenderForm.get('type').hasError('required') && tenderForm.get('type').touched">
+    <div class="error-message text-red-500">Type is required.</div>
+  </div>
+</div>
+
+
+
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2" for="assignedto">
+                objet
+              </label>
+              <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="objet" type="text" placeholder=" objet">
+
+        </div>
+
+        <div class="mb-4">
+          <!-- <label class="block text-gray-700 font-bold mb-2" for="echeance">
+                echeance
+              </label> -->
+ <mat-form-field>
+  <mat-label class="block text-gray-700 font-bold mb-2">Echeance</mat-label>
+  <input  matInput [matDatepicker]="picker">
+  <mat-hint>MM/DD/YYYY</mat-hint>
+  <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker></mat-datepicker>
+</mat-form-field>
+
+            </div>
+             <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2" for="assignedto">
+                company
+              </label>
+            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="company_id" type="text" placeholder="company_id">
+
+            </div>
+
+
+
+    </div>
+
+    </form>
+
+    <div mat-dialog-action class="flex justify-between">
+       <button mat-raised-button (click)="onCloseClick()">Cancel</button>
+       <button mat-raised-button color="primary" (click)="onSubmit()">Save</button>
+    </div>
+</div>

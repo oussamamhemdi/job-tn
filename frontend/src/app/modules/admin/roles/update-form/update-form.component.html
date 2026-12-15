@@ -1,0 +1,24 @@
+<form [formGroup]="roleForm" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+  <div class="p-inputgroup">
+    <span class="p-inputgroup-addon">
+      <i class="pi pi-user"></i>
+    </span>
+    <span class="p-inputgroup-addon">Username</span>
+    <input
+      formControlName="name"
+      pInputText
+      placeholder="Username"
+      class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+    />
+  </div>
+  
+    
+
+
+  
+  
+  <div mat-dialog-action class="flex justify-between">
+    <button mat-raised-button (click)="onCloseClick()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()">Save</button>
+  </div>
+</form>

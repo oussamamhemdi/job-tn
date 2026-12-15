@@ -1,0 +1,29 @@
+<div mat-dialog-title>
+    <!-- Title -->
+    <div class="text-2xl font-extrabold tracking-tight">Role Form</div>
+  </div>
+
+  <form class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
+             [formGroup]="roleForm" >
+      <div mat-dialog-content>
+
+         <div class="row">
+          <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2" for="name">
+              Name
+            </label>
+            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" formControlName="name" type="text" placeholder="Role name">
+          </div>
+
+          </div>
+
+
+
+
+
+        </div>
+        </form>
+        <div mat-dialog-action class="flex justify-between">
+         <button mat-raised-button (click)="onCloseClick()">Cancel</button>
+         <button mat-raised-button color="primary" (click)="onSubmit()">Save</button>
+      </div>
